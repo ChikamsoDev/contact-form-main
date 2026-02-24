@@ -1,0 +1,133 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --green-200: hsl(148, 38%, 91%);
+  --green-600: hsl(169, 82%, 27%);
+  --red: hsl(0, 66%, 54%);
+  --white: hsl(0, 0%, 100%);
+  --grey-500: hsl(186, 15%, 59%);
+  --grey-900: hsl(187, 24%, 22%);
+}
+
+body{
+  font-family: 'Karla', sans-serif;
+  background: var(--green-200);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--grey-900);
+}
+
+.form{
+  width: min(100%, 740px);
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.5rem;
+}
+
+.title{
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.field{
+  display: grid;
+  gap: 0.5rem;
+}
+
+label, .legend{
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.req{ color: var(--green-600); margin-left: 0.25rem; }
+
+input, textarea{
+  width: 100%;
+  border: 1px solid var(--grey-500);
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+  font: inherit;
+}
+
+textarea{ resize: none; }
+
+input:focus, textarea:focus{
+  outline: none;
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--green-600) 25%, transparent);
+}
+
+/* spans */
+.span-2{ grid-column: 1 / -1; }
+
+/* query type cards */
+.radio-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.radio-card{
+  border: 1px solid var(--grey-500);
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.radio-card input{ width: auto; padding: 0; }
+
+.radio-card:has(input:checked){
+  border-color: var(--green-600);
+  background: color-mix(in oklab, var(--green-200) 60%, white);
+}
+
+/* checkbox */
+.checkbox{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.checkbox input{ width: auto; }
+
+/* button */
+.btn{
+  border: none;
+  border-radius: 10px;
+  padding: 1.1rem;
+  background: var(--green-600);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover{ filter: brightness(0.95); }
+
+/* errors (hidden until JS adds a class later) */
+.error{
+  display: none;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+/* Mobile */
+@media (max-width: 650px){
+  .form{ padding: 1.5rem; }
+  .grid{ grid-template-columns: 1fr; }
+  .radio-grid{ grid-template-columns: 1fr; }
+}
+
+.attribution { font-size: 11px; text-align: center; }
+.attribution a { color: hsl(228, 45%, 44%); }
